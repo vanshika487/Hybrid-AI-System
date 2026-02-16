@@ -1,0 +1,196 @@
+[
+  {
+    "question": "Who brought enslaved people to Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What was Mauritius originally called?",
+    "options": [
+      " Isle de France",
+      "Mauritius",
+      "Ceylon",
+      "Rodrigues"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Which European power gave Mauritius its name?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "image_labeling",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Who brought enslaved people to Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "type": "image_labeling",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What is the capital city of Mauritius?",
+    "options": [
+      "Port Louis",
+      "Curepipe",
+      "Vacoas",
+      "Quatre Bornes"
+    ],
+    "answer": "Port Louis",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What is the capital city of Mauritius?",
+    "options": [
+      "Port Louis",
+      "Curepipe",
+      "Vacoas",
+      "Quatre Bornes"
+    ],
+    "answer": "Port Louis",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Look at the map of Mauritius. What is the capital city? Label it on the map.",
+    "answer": "Port Louis",
+    "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+    "image_ext": "jpeg",
+    "label_hint": "The capital city is marked on the map",
+    "type": "image_labeling",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Look at the map showing the districts. Can you name the district shown in the picture?",
+    "answer": "Rivière du Rempart",
+    "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+    "image_ext": "jpeg",
+    "label_hint": "Look for the district name on the map",
+    "type": "image_labeling",
+    "topic": "Geography of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What is being done to protect the environment in Mauritius?",
+    "options": [
+      "Creating national parks",
+      "Banning plastic bags",
+      "Protecting coral reefs",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "type": "mcq",
+    "topic": "Environmental Conservation",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What is being done to protect the environment in Mauritius?",
+    "options": [
+      "Creating national parks",
+      "Banning plastic bags",
+      "Protecting coral reefs",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "type": "mcq",
+    "topic": "Environmental Conservation",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  }
+]

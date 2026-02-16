@@ -1,0 +1,84 @@
+[
+  {
+    "question": "Which European power gave Mauritius its name?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Who brought enslaved people to Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "When did Mauritius become independent?",
+    "answer": "1968",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "When did the Dutch first arrive in Mauritius?",
+    "answer": "1598",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Why did the Dutch leave Mauritius?",
+    "answer": "The Dutch left Mauritius because the colony was not profitable and they faced difficulties with the climate and diseases.",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  }
+]

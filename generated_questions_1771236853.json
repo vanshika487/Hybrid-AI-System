@@ -1,0 +1,206 @@
+[
+  {
+    "question": "What was Mauritius originally called?",
+    "options": [
+      " Isle de France",
+      "Mauritius",
+      "Ceylon",
+      "Rodrigues"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What was Mauritius originally called?",
+    "options": [
+      " Isle de France",
+      "Mauritius",
+      "Ceylon",
+      "Rodrigues"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What was the main crop grown by the Dutch in Mauritius?",
+    "answer": "Sugar cane",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "When did the Dutch first arrive in Mauritius?",
+    "answer": "1598",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Why did the Dutch leave Mauritius?",
+    "answer": "The Dutch left Mauritius because the colony was not profitable and they faced difficulties with the climate and diseases.",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Why did the Dutch leave Mauritius?",
+    "answer": "The Dutch left Mauritius because the colony was not profitable and they faced difficulties with the climate and diseases.",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What is the highest mountain in Mauritius?",
+    "options": [
+      "Piton de la Petite Rivière Noire",
+      "Le Morne Brabant",
+      "Mount Timor",
+      "Piton des Neiges"
+    ],
+    "answer": "Piton de la Petite Rivière Noire",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question",
+    "images": [
+      {
+        "path": "data\\extracted_images\\HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0.jpeg",
+        "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+        "context_text": "The capital city is marked on the map",
+        "page": 0,
+        "source": "fallback_database",
+        "similarity_score": 0.8
+      }
+    ]
+  },
+  {
+    "question": "Which is the largest city in Mauritius?",
+    "options": [
+      "Port Louis",
+      "Curepipe",
+      "Vacoas-Phoenix",
+      "Beau Bassin-Rose Hill"
+    ],
+    "answer": "Port Louis",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question",
+    "images": [
+      {
+        "path": "data\\extracted_images\\HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0.jpeg",
+        "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+        "context_text": "The capital city is marked on the map",
+        "page": 0,
+        "source": "fallback_database",
+        "similarity_score": 0.8
+      }
+    ]
+  },
+  {
+    "question": "What are the main cities in Mauritius?",
+    "answer": "Port Louis, Curepipe, Vacoas-Phoenix, Beau Bassin-Rose Hill, and Quatre Bornes",
+    "type": "recall",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question",
+    "images": [
+      {
+        "path": "data\\extracted_images\\HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0.jpeg",
+        "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+        "context_text": "The capital city is marked on the map",
+        "page": 0,
+        "source": "fallback_database",
+        "similarity_score": 0.8
+      }
+    ]
+  },
+  {
+    "question": "Which countries are near Mauritius?",
+    "answer": "Madagascar, Réunion, and Seychelles",
+    "type": "recall",
+    "topic": "Geography of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question",
+    "images": [
+      {
+        "path": "data\\extracted_images\\HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0.jpeg",
+        "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p10_i0",
+        "context_text": "The capital city is marked on the map",
+        "page": 0,
+        "source": "fallback_database",
+        "similarity_score": 0.8
+      }
+    ]
+  }
+]

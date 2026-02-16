@@ -1,0 +1,84 @@
+[
+  {
+    "question": "In which year did the Dutch first arrive in Mauritius?",
+    "options": [
+      "1598",
+      "1638",
+      "1715",
+      "1810"
+    ],
+    "answer": "1598",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "Which European power gave Mauritius its name?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What was the main crop grown by the Dutch in Mauritius?",
+    "answer": "Sugar cane",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "What was the main crop grown by the Dutch in Mauritius?",
+    "answer": "Sugar cane",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  },
+  {
+    "question": "How did the French transform Mauritius?",
+    "answer": "The French developed Mauritius as a strategic trading base, built Port Louis as a port, and introduced sugar cane plantations.",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Fallback question database",
+    "raw_generated_text": "Using curated fallback question"
+  }
+]

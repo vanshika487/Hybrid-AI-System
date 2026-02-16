@@ -1,0 +1,180 @@
+[
+  {
+    "question": "Who were the first settlers of Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a multiple choice question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nA) [Option 1]\nB) [Option 2]\nC) [Option 3]\nD) [Option 4]\nAnswer: [Correct option letter]",
+    "raw_generated_text": "Answer Name Question Type Result Date Comments Questions asked Answers to questions on these two topics will be emailed once they are completed (if possible).\n\n I'm an English student at Oxford University and am currently studying in my final year as well so if you would love me send it! The deadline is Monday, December 20th 2017 - please see below or contact us via email when we do not have time until November 25th 2016 Please note that only those who answered can submit their answer(s) from now through January 11st 2018 by submitting them using #historyofmcphilly @ http://www1a4nccgw@gmail"
+  },
+  {
+    "question": "Who were the first settlers of Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "mcq",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a multiple choice question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nA) [Option 1]\nB) [Option 2]\nC) [Option 3]\nD) [Option 4]\nAnswer: [Correct option letter]",
+    "raw_generated_text": "Question Type Result Date Answer Comment Number First Name Last Name Age State Zip * Select one or more questions from above in alphabetical order (use \"*\" to choose.) If you are sure that all answers match, select both last names and letters below each other; otherwise enter 'a' instead as indicated by asterisks.*\n\n-- -- -1 is wrong answer first name = %(lastname + $($_))% second name value if not present third name end result nextName == 0? } NextDate { // Add time zone information .date()} ?= 12th Feb 2012 10 am GMT+3 pm #["
+  },
+  {
+    "question": "\" The only difference between questions and answers are that Answers must be typed in italics (i) or they will not appear unless specified otherwise with <_><br>",
+    "answer": "Examples include 1/4\" tall vs 2 feet long height; 6x7 inches = 5in3 - 20cm5+11mm6 inch=1lb13g2kg\n\n or ask an audience member if he can see their photo online on Instagram as well",
+    "options": [],
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": true,
+    "fallback_used": false,
+    "topic": "History of Mauritius",
+    "type": "recall",
+    "difficulty": "easy",
+    "generated_with_rag": false,
+    "prompt_used": "Generate a recall question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "Question, \"How old do you think is important to know?\" The only difference between questions and answers are that Answers must be typed in italics (i) or they will not appear unless specified otherwise with <_><br> . Examples include 1/4\" tall vs 2 feet long height; 6x7 inches = 5in3 - 20cm5+11mm6 inch=1lb13g2kg\n\n or ask an audience member if he can see their photo online on Instagram as well! Please choose from our other popular 'Ask A Guy' quizzes below:- You need all correct email addresses before posting comments so people who click them won't get spam emails which may cause problems at future posts.- Your comment should have more than one page name followed by"
+  },
+  {
+    "question": "When did the Dutch first arrive in Mauritius?",
+    "answer": "1598",
+    "type": "recall",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a recall question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "—If you have more questions, please read our FAQs and add them to our Contact Us page (http://www3d4e5gabm1n7qa6uw2vxfzk8i0jbob/faqs)."
+  },
+  {
+    "question": "Who were the first settlers of Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a comprehension question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "- Use %s and space to match with any character in brackets, or insert more than one at once if necessary (for example \"Hello world\") Questioner Name Comments Age Subject Score Type Notes 10/16 17 8 11 0 1 3 6 2 5 9 100% 20/01 13 18 16 4 12 14 33 66 59 25 58 30 75 36 35 40 50 65 77 56 84 85 70 73 76 57 99 55 79 78 71 81 90 64 61 83 91 98 54 82 93 105 88 87 86 60 95 72 89 62 97 67 94 101 92 68 96 63 107 80 120 69 113 52 104 74 115 44 124 47 112 41 117 43 122 49 121 51 131 45 133 48 128 53 139 42 143 39 144 37 145 38 146 26 147 23 148 32 149"
+  },
+  {
+    "question": "Who were the first settlers of Mauritius?",
+    "options": [
+      "Dutch",
+      "French",
+      "British",
+      "Portuguese"
+    ],
+    "answer": "Dutch",
+    "type": "comprehension",
+    "topic": "History of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a comprehension question about History of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "...and you will be able to see that we are writing English by hand using MathWorks, which is also supported on Windows (in fact I'm sure most other browsers support it too):"
+  },
+  {
+    "question": "What is the capital city of Mauritius?",
+    "options": [
+      "Port Louis",
+      "Curepipe",
+      "Vacoas",
+      "Quatre Bornes"
+    ],
+    "answer": "Port Louis",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a multiple choice question about Geography of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nA) [Option 1]\nB) [Option 2]\nC) [Option 3]\nD) [Option 4]\nAnswer: [Correct option letter]",
+    "raw_generated_text": "Answer, if applicable , is to say that you would rather not answer any questions in which we do know where our population data are located than answers from an outside source (e., by looking at what people use their smartphones or other internet service providers). You have no obligation under these circumstances whatsoever; however it may be helpful to consider all options above before making one decision as part and parcel with them so as only ones who choose such choices get access should receive those plans they were given during previous years.\""
+  },
+  {
+    "question": "What is the capital city of Mauritius?",
+    "options": [
+      "Port Louis",
+      "Curepipe",
+      "Vacoas",
+      "Quatre Bornes"
+    ],
+    "answer": "Port Louis",
+    "type": "mcq",
+    "topic": "Geography of Mauritius",
+    "difficulty": "medium",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a multiple choice question about Geography of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nA) [Option 1]\nB) [Option 2]\nC) [Option 3]\nD) [Option 4]\nAnswer: [Correct option letter]",
+    "raw_generated_text": "or print it out and put in Question box below to receive email notifications when we publish online content from our partners, such as Blogger Reports & Business Newsletters (http://blogsonlinenewslettersorg/), Webzine Readers' Digest Report Service LLC (\"Webzines\"), Mediaite Newsletter Inc., Press Play Publications Ltd.: http:\\[blogger@pressplaypublishinglaurieleurpgewg.]\\(Paste \"word\" into query field 'question') | Paste text on page #3 above with word count = 6 Enter number code 0x11 If you don't see that at all -"
+  },
+  {
+    "question": "What is the highest mountain in Mauritius?",
+    "answer": "Piton de la Petite Rivière Noire",
+    "type": "recall",
+    "topic": "Geography of Mauritius",
+    "difficulty": "easy",
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": false,
+    "fallback_used": true,
+    "generated_with_rag": false,
+    "prompt_used": "Generate a recall question about Geography of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "(This is what we get when using our data)."
+  },
+  {
+    "question": "(Note that if you are not yet able to read it, try typing in \"Geographical coordinates\" and get printed out",
+    "answer": ") Please check back with our team periodically at 2 pm or later as we'll be updating those records on time",
+    "options": [],
+    "explanation": "",
+    "blanks": [],
+    "generated_with_ai": true,
+    "fallback_used": false,
+    "topic": "Geography of Mauritius",
+    "type": "recall",
+    "difficulty": "medium",
+    "generated_with_rag": false,
+    "prompt_used": "Generate a recall question about Geography of Mauritius for children aged 7-9.\n\nFormat your response exactly like this:\nQuestion: [Write the question here]\nAnswer: [Write the answer here]",
+    "raw_generated_text": "(Note that if you are not yet able to read it, try typing in \"Geographical coordinates\" and get printed out.) Please check back with our team periodically at 2 pm or later as we'll be updating those records on time!"
+  }
+]

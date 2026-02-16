@@ -1,0 +1,12 @@
+pdfplumber
+PyMuPDF
+sentence-transformers
+transformers
+peft
+faiss-cpu
+open_clip_torch
+streamlit
+pillow
+numpy
+reportlab
+torch
