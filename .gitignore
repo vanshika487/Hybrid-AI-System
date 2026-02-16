@@ -20,3 +20,11 @@ Thumbs.db
 
 # Migrations (optional)
 */migrations/__pycache__/
+# Large generated data
+data/extracted_images/
+generated_questions_*.json
+models/
+reports/
+*.npy
+*.faiss
+*.pkl
