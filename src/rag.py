@@ -73,15 +73,23 @@ class RAGPipeline:
     def retrieve_text(self, query: str, top_k: int = 5) -> List[Dict]:
         """
         Retrieve relevant text passages
+        Uses CLIP text encoder to ensure consistent 512-dimensional embeddings
         """
-        if self.text_index is None or self.text_model is None:
+        if self.text_index is None or self.image_model is None:
             print("Text retrieval not available. Please load models and indices first.")
             return []
 
-        # Generate query embedding
-        model = self.load_text_model()
-        query_embedding = model.encode([query], convert_to_numpy=True)
-        faiss.normalize_L2(query_embedding)
+        # Generate query embedding using CLIP (512-dimensional)
+        model, _ = self.load_image_model()
+        
+        # Tokenize text
+        text_tokens = open_clip.tokenize([query]).to(self.device)
+        
+        # Get text features using CLIP text encoder
+        with torch.no_grad():
+            query_embedding = model.encode_text(text_tokens)
+            query_embedding = query_embedding.cpu().numpy()
+            faiss.normalize_L2(query_embedding)
 
         # Search
         scores, indices = self.text_index.search(query_embedding, top_k)

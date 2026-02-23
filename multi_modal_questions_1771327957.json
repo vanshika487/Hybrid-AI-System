@@ -1,0 +1,125 @@
+[
+  {
+    "question": "Look at the image and answer: {'question': 'What do you see in this image related to Natural Resources?', 'answer': '[Based on image]'}",
+    "type": "image_essential",
+    "topic": "Natural Resources",
+    "requires_image": true,
+    "image_data": {
+      "image_ext": "jpeg",
+      "page": 104,
+      "image_id": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf_p104_i0",
+      "source": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf",
+      "metadata": {
+        "page": 104,
+        "image_index": 0,
+        "context_text": "Sea\nMouth\nRiver\nRiver\nSource\nPlain\nCoast\nMountain\nfig. 4\nTHE WATER CYCLE\nACTIVITY",
+        "rect": {
+          "x0": -1.0830620527267456,
+          "y0": 226.05136108398438,
+          "x1": 595.2747192382812,
+          "y1": 552.1468505859375
+        }
+      },
+      "similarity_score": 0.24825888872146606,
+      "rank": 1
+    },
+    "context": "",
+    "answer": "[Based on image]",
+    "hint": "Look carefully at the image to find the answer.",
+    "relevance_scores": [
+      0.5985091924667358
+    ],
+    "best_match_score": 0.5985091924667358
+  },
+  {
+    "question": "Observe the images showing Natural Resources. What changes or developments can you identify?",
+    "type": "visual_reasoning",
+    "subtype": "observe",
+    "topic": "Natural Resources",
+    "requires_multiple_images": true,
+    "images": [
+      {
+        "image_ext": "jpeg",
+        "page": 104,
+        "image_id": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf_p104_i0",
+        "source": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf",
+        "metadata": {
+          "page": 104,
+          "image_index": 0,
+          "context_text": "Sea\nMouth\nRiver\nRiver\nSource\nPlain\nCoast\nMountain\nfig. 4\nTHE WATER CYCLE\nACTIVITY",
+          "rect": {
+            "x0": -1.0830620527267456,
+            "y0": 226.05136108398438,
+            "x1": 595.2747192382812,
+            "y1": 552.1468505859375
+          }
+        },
+        "similarity_score": 0.24825888872146606,
+        "rank": 1
+      },
+      {
+        "image_ext": "jpeg",
+        "page": 66,
+        "image_id": "His&GEO_G5_P2_PUPIL review 2022 (1).pdf_p66_i0",
+        "source": "His&GEO_G5_P2_PUPIL review 2022 (1).pdf",
+        "metadata": {
+          "page": 66,
+          "image_index": 0,
+          "context_text": "Sea\nMouth\nRiver\nRiver\nSource\nPlain\nCoast\nMountain\nfig. 4\nTHE WATER CYCLE\nACTIVITY",
+          "rect": {
+            "x0": -1.0830620527267456,
+            "y0": 226.05136108398438,
+            "x1": 595.2747192382812,
+            "y1": 552.1468505859375
+          }
+        },
+        "similarity_score": 0.24825888872146606,
+        "rank": 2
+      }
+    ],
+    "answer": "The changes include: [list observable changes from the images]",
+    "hint": "Look carefully at each image and compare their features.",
+    "relevance_scores": [
+      0.7377606630325317,
+      0.7377606630325317
+    ],
+    "best_match_score": 0.7377606630325317
+  },
+  {
+    "question": "What is labeled in this image?",
+    "type": "image_labeling",
+    "topic": "Natural Resources",
+    "requires_image": true,
+    "image_data": {
+      "image_ext": "jpeg",
+      "page": 104,
+      "image_id": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf_p104_i0",
+      "source": "His&GEO_G5_P2_TEACHER review 2022 (1).pdf",
+      "metadata": {
+        "page": 104,
+        "image_index": 0,
+        "context_text": "Sea\nMouth\nRiver\nRiver\nSource\nPlain\nCoast\nMountain\nfig. 4\nTHE WATER CYCLE\nACTIVITY",
+        "rect": {
+          "x0": -1.0830620527267456,
+          "y0": 226.05136108398438,
+          "x1": 595.2747192382812,
+          "y1": 552.1468505859375
+        }
+      },
+      "similarity_score": 0.24825888872146606,
+      "rank": 1
+    },
+    "labels": [
+      "feature",
+      "landmark",
+      "location",
+      "area"
+    ],
+    "answer": "feature",
+    "hint": "Look carefully at the image and identify the labeled parts.",
+    "relevance_scores": [
+      0.8237744569778442
+    ],
+    "best_match_score": 0.8237744569778442
+  }
+]

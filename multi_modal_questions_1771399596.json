@@ -1,0 +1,180 @@
+[
+  {
+    "question": "Study the image carefully and answer: {'question': 'What do you see in this image related to Geography of Mauritius?', 'answer': '[Based on image]'}",
+    "type": "image_essential",
+    "topic": "Geography of Mauritius",
+    "requires_image": true,
+    "image_data": {
+      "image_ext": "jpeg",
+      "page": 175,
+      "image_id": "HIS&GEO_G4_TEACHERS_web2023.pdf_p175_i0",
+      "source": "HIS&GEO_G4_TEACHERS_web2023.pdf",
+      "metadata": {
+        "page": 175,
+        "image_index": 0,
+        "context_text": "The Portuguese discovered many \nislands in the Indian Ocean.\nReunion\nMauritius\nRodrigues\nAgalega\nChagos\nArchipelago\nComoros\nIndian Ocean\nMadagascar",
+        "rect": {
+          "x0": 69.7887954711914,
+          "y0": 451.87823486328125,
+          "x1": 558.7188110351562,
+          "y1": 715.4312744140625
+        }
+      },
+      "similarity_score": 0.3419145941734314,
+      "rank": 1
+    },
+    "context": "",
+    "answer": "[Based on image]",
+    "hint": "Look carefully at the image to find the answer.",
+    "relevance_scores": [
+      0.5977073311805725
+    ],
+    "best_match_score": 0.5977073311805725
+  },
+  {
+    "question": "Observe the images showing Geography of Mauritius. What changes or developments can you identify?",
+    "type": "visual_reasoning",
+    "subtype": "observe",
+    "topic": "Geography of Mauritius",
+    "requires_multiple_images": true,
+    "images": [
+      {
+        "image_ext": "jpeg",
+        "page": 117,
+        "image_id": "HIS&GEO_G4_PUPILS_web2023.pdf_p117_i0",
+        "source": "HIS&GEO_G4_PUPILS_web2023.pdf",
+        "metadata": {
+          "page": 117,
+          "image_index": 0,
+          "context_text": "Reunion\nMauritius\nRodrigues\nAgalega\nChagos\nArchipelago\nComoros\nIndian Ocean\nMadagascar\nThe Portuguese discovered many \nislands in the Indian Ocean.",
+          "rect": {
+            "x0": 69.7887954711914,
+            "y0": 451.87823486328125,
+            "x1": 558.7188110351562,
+            "y1": 715.4312744140625
+          }
+        },
+        "similarity_score": 0.3419145941734314,
+        "rank": 2
+      },
+      {
+        "image_ext": "jpeg",
+        "page": 118,
+        "image_id": "HIS&GEO_G5_P1_TEACHER review 2022.pdf_p118_i1",
+        "source": "HIS&GEO_G5_P1_TEACHER review 2022.pdf",
+        "metadata": {
+          "page": 118,
+          "image_index": 1,
+          "context_text": "Mauritius in the 21st century\npic.10\nLion Mountain",
+          "rect": {
+            "x0": 45.92127227783203,
+            "y0": 507.4599304199219,
+            "x1": 551.8141479492188,
+            "y1": 798.8779907226562
+          }
+        },
+        "similarity_score": 0.3348439335823059,
+        "rank": 3
+      }
+    ],
+    "answer": "The changes include: [list observable changes from the images]",
+    "hint": "Look carefully at each image and compare their features.",
+    "relevance_scores": [
+      0.7219700813293457,
+      0.7219700813293457
+    ],
+    "best_match_score": 0.7219700813293457
+  },
+  {
+    "question": "What is labeled in this image?",
+    "type": "image_labeling",
+    "topic": "Geography of Mauritius",
+    "requires_image": true,
+    "image_data": {
+      "image_ext": "jpeg",
+      "page": 78,
+      "image_id": "HIS&GEO_G5_P1_PUPIL review 2022.pdf_p78_i1",
+      "source": "HIS&GEO_G5_P1_PUPIL review 2022.pdf",
+      "metadata": {
+        "page": 78,
+        "image_index": 1,
+        "context_text": "Mauritius in the 21st century\npic.10\nLion Mountain",
+        "rect": {
+          "x0": 45.92127227783203,
+          "y0": 507.4599304199219,
+          "x1": 551.8141479492188,
+          "y1": 798.8779907226562
+        }
+      },
+      "similarity_score": 0.3348439335823059,
+      "rank": 4
+    },
+    "labels": [
+      "feature",
+      "landmark",
+      "location",
+      "area"
+    ],
+    "answer": "feature",
+    "hint": "Look carefully at the image and identify the labeled parts.",
+    "relevance_scores": [
+      0.8237744569778442
+    ],
+    "best_match_score": 0.8237744569778442
+  },
+  {
+    "question": "Question about Geography of Mauritius\n\n[Image: related image - ]",
+    "type": "image_enhanced",
+    "topic": "Geography of Mauritius",
+    "requires_image": false,
+    "has_decorative_image": true,
+    "images": [
+      {
+        "image_ext": "png",
+        "page": 2,
+        "image_id": "PSAC-Grade-6-Modular-History-and-Geography-2024.pdf_p2_i0",
+        "source": "PSAC-Grade-6-Modular-History-and-Geography-2024.pdf",
+        "metadata": {
+          "page": 2,
+          "image_index": 0,
+          "context_text": "",
+          "rect": {
+            "x0": 261.2499694824219,
+            "y0": 469.3999328613281,
+            "x1": 545.7191772460938,
+            "y1": 638.7999267578125
+          }
+        },
+        "similarity_score": 0.3344389796257019,
+        "rank": 5
+      },
+      {
+        "image_ext": "png",
+        "page": 6,
+        "image_id": "PSAC-History-Geography-Modular-Grade-6-2025.pdf_p6_i0",
+        "source": "PSAC-History-Geography-Modular-Grade-6-2025.pdf",
+        "metadata": {
+          "page": 6,
+          "image_index": 0,
+          "context_text": " \n \n \nN ",
+          "rect": {
+            "x0": 156.60000610351562,
+            "y0": 120.29998779296875,
+            "x1": 438.6600036621094,
+            "y1": 473.2799987792969
+          }
+        },
+        "similarity_score": 0.3317117989063263,
+        "rank": 6
+      }
+    ],
+    "answer": "Answer",
+    "options": [],
+    "explanation": "",
+    "relevance_scores": [
+      0.7165199518203735,
+      0.7165199518203735
+    ],
+    "best_match_score": 0.7165199518203735
+  }
+]

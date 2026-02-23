@@ -22,10 +22,12 @@ class EmbeddingGenerator:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def load_text_model(self):
-        """Load Sentence-Transformers model for text embeddings"""
+        """Load CLIP model for text embeddings"""
         if self.text_model is None:
-            print("Loading text embedding model...")
-            self.text_model = SentenceTransformer('all-MiniLM-L6-v2')  # Small, fast model
+            print("Loading CLIP model for text embeddings...")
+            self.text_model, _, _ = open_clip.create_model_and_transforms(
+                "ViT-B-32", pretrained="laion2b_s34b_b79k", device=self.device
+            )
         return self.text_model
 
     def load_image_model(self):

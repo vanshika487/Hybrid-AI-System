@@ -18,7 +18,7 @@ st.markdown("""
     
     /* Main App Styling */
     .stApp {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #ffffff 100%);
         background-attachment: fixed;
     }
     
@@ -707,10 +707,11 @@ if 'loading' not in st.session_state:
 # Global variables for components
 generator = None
 rag_pipeline = None
+question_image_pairing = None
 
 def initialize_components():
     """Initialize the AI components"""
-    global generator, rag_pipeline
+    global generator, rag_pipeline, question_image_pairing
 
     if generator is None:
         from generate import QuestionGenerator
@@ -723,6 +724,15 @@ def initialize_components():
             rag_pipeline.initialize()
         except Exception as e:
             st.error(f"RAG pipeline initialization failed: {e}")
+    
+    if question_image_pairing is None:
+        try:
+            from question_image_pairing import QuestionImagePairing, MultiModalQuestionGenerator
+            question_image_pairing = QuestionImagePairing()
+            question_image_pairing.load_models()
+            question_image_pairing.load_embeddings_and_indexes()
+        except Exception as e:
+            st.error(f"Question-Image Pairing initialization failed: {e}")
 
 def main():
     """Main Streamlit application"""
@@ -837,9 +847,10 @@ def main():
 
     # Create tabs with better visual styling
     st.markdown("### ✨ Get Started")
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "🎯 Generate Single Question",
         "📚 Batch Generation",
+        "🖼️ Image-Question Pairing",
         "✅ Evaluate Answers",
         "⚙️ Settings & Info"
     ])
@@ -851,9 +862,12 @@ def main():
         create_batch_tab(topics, question_types, difficulties)
 
     with tab3:
-        create_evaluation_tab(question_types)
+        create_image_pairing_tab(topics)
 
     with tab4:
+        create_evaluation_tab(question_types)
+
+    with tab5:
         create_settings_tab()
 
 def create_single_question_tab(topics, question_types, difficulties):
@@ -1208,6 +1222,208 @@ def create_evaluation_tab(question_types):
                     key="feedback_display"
                 )
 
+def create_image_pairing_tab(topics):
+    """Create the Image-Question Pairing tab"""
+    col1, col2 = st.columns([1, 2])
+    
+    # Initialize session state for image pairing results
+    if 'pairing_result' not in st.session_state:
+        st.session_state.pairing_result = None
+    if 'pairing_questions' not in st.session_state:
+        st.session_state.pairing_questions = None
+
+    with col1:
+        st.markdown("""
+        <div class="glass-card">
+            <h3 style="font-family: 'Fredoka', sans-serif; color: #2d3436; margin-bottom: 20px;">🖼️ Image-Question Pairing</h3>
+            <p style="color: #666; margin-bottom: 20px;">
+                Generate multi-modal questions with semantic image-text pairing and relevance scoring using CLIP.
+            </p>
+        """, unsafe_allow_html=True)
+        
+        # Topic selection
+        pairing_topic = st.selectbox(
+            "Topic",
+            topics,
+            index=topics.index("Geography of Mauritius"),
+            key="pairing_topic"
+        )
+        
+        # Question type selection
+        pairing_type = st.selectbox(
+            "Question Type",
+            ["image_essential", "visual_reasoning", "image_enhanced", "image_labeling", "all"],
+            index=4,
+            key="pairing_type"
+        )
+        
+        # Number of questions
+        num_questions = st.slider(
+            "Number of Questions",
+            min_value=1,
+            max_value=10,
+            value=4,
+            key="pairing_num"
+        )
+        
+        # Search query for images
+        search_query = st.text_input(
+            "Search Query (optional)",
+            placeholder="e.g., Mauritius map districts",
+            key="pairing_query"
+        )
+        
+        if st.button("🔗 Generate with Image Pairing", type="primary", key="generate_pairing"):
+            generate_image_pairing_questions(pairing_topic, pairing_type, num_questions, search_query)
+            
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with col2:
+        if st.session_state.pairing_questions:
+            st.markdown("""
+            <div class="glass-card">
+                <h3 style="font-family: 'Fredoka', sans-serif; color: #2d3436; margin-bottom: 20px;">📋 Generated Multi-Modal Questions</h3>
+            """, unsafe_allow_html=True)
+            
+            # Display questions
+            for i, q in enumerate(st.session_state.pairing_questions, 1):
+                qtype = q.get('type', 'unknown')
+                
+                # Color-code by question type
+                type_colors = {
+                    'image_essential': '#667eea',
+                    'visual_reasoning': '#fa709a',
+                    'image_enhanced': '#11998e',
+                    'image_labeling': '#feca57'
+                }
+                color = type_colors.get(qtype, '#666')
+                
+                with st.expander(f"Q{i}: {qtype.replace('_', ' ').title()}"):
+                    st.markdown(f"**Question:** {q.get('question', 'N/A')}")
+                    st.markdown(f"**Answer:** {q.get('answer', 'N/A')}")
+                    
+                    # Show relevance scores if available
+                    if q.get('relevance_scores'):
+                        scores = q.get('relevance_scores', [])
+                        best = q.get('best_match_score', 0)
+                        st.markdown(f"**Relevance Score:** {best:.2%}")
+                        if best >= 0.8:
+                            st.success("🟢 Image Essential - Must have image to answer")
+                        elif best >= 0.6:
+                            st.info("🟡 Highly Relevant - Image strongly recommended")
+                        else:
+                            st.warning("🟠 Somewhat Relevant - Image optional")
+                    
+                    # Display images if available
+                    images_to_display = []
+                    
+                    # Check for image_data (for image_essential and image_labeling)
+                    if q.get('image_data'):
+                        img_data = q.get('image_data')
+                        if isinstance(img_data, dict):
+                            images_to_display.append(img_data)
+                    
+                    # Check for images list (for visual_reasoning and image_enhanced)
+                    if q.get('images'):
+                        images_list = q.get('images')
+                        if isinstance(images_list, list):
+                            images_to_display.extend(images_list)
+                    
+                    # Display the images
+                    if images_to_display:
+                        st.markdown("---")
+                        st.markdown("**🖼️ Related Images:**")
+                        
+                        for idx, img_info in enumerate(images_to_display):
+                            if isinstance(img_info, dict):
+                                # Get image_id and image_ext to construct path
+                                image_id = img_info.get('image_id', '')
+                                image_ext = img_info.get('image_ext', 'jpeg')
+                                
+                                if image_id:
+                                    # Construct the image path
+                                    img_path = os.path.join('data', 'extracted_images', f"{image_id}.{image_ext}")
+                                    
+                                    # Check if image file exists
+                                    if os.path.exists(img_path):
+                                        # Display the image
+                                        st.image(
+                                            img_path,
+                                            caption=img_info.get('title', img_info.get('description', f'Image {idx+1}')),
+                                            use_column_width=True
+                                        )
+                                        
+                                        # Display image details
+                                        col1, col2, col3 = st.columns(3)
+                                        with col1:
+                                            st.caption(f"📄 **Page:** {img_info.get('page', 'N/A')}")
+                                        with col2:
+                                            st.caption(f"📁 **Source:** {img_info.get('source', 'N/A')}")
+                                        with col3:
+                                            if img_info.get('relevance_score'):
+                                                st.caption(f"🎯 **Relevance:** {img_info.get('relevance_score', 0):.2%}")
+                                        
+                                        # Show context text if available
+                                        if img_info.get('context_text'):
+                                            with st.expander("📝 Context Text"):
+                                                st.text(img_info.get('context_text', ''))
+                                    else:
+                                        # Image file doesn't exist, show placeholder with info
+                                        st.warning(f"🖼️ Image not found: {image_id}")
+                                        st.caption(f"Image ID: {image_id}")
+                                        if img_info.get('title'):
+                                            st.caption(f"Title: {img_info.get('title')}")
+                                        if img_info.get('description'):
+                                            st.caption(f"Description: {img_info.get('description')}")
+                                else:
+                                    # No image_id, show available info
+                                    st.info("ℹ️ Image metadata available but no image file path")
+                                    if img_info.get('title'):
+                                        st.caption(f"Title: {img_info.get('title')}")
+                                    if img_info.get('description'):
+                                        st.caption(f"Description: {img_info.get('description')}")
+                    else:
+                        # No images available
+                        st.info("ℹ️ No images available for this question")
+                    
+                    # Show if image is required
+                    if q.get('requires_image'):
+                        st.markdown("**📷 Requires Image:** Yes")
+                    else:
+                        st.markdown("**📷 Requires Image:** No (decorative)")
+            
+            # Download button
+            if st.session_state.pairing_questions:
+                import json
+                timestamp = int(time.time())
+                filename = f"multi_modal_questions_{timestamp}.json"
+                with open(filename, 'w') as f:
+                    json.dump(st.session_state.pairing_questions, f, indent=2)
+                
+                with open(filename, 'r') as f:
+                    data = f.read()
+                st.download_button(
+                    label="📥 Download Questions JSON",
+                    data=data,
+                    file_name=filename,
+                    mime="application/json",
+                    key="download_pairing"
+                )
+            
+            st.markdown("</div>", unsafe_allow_html=True)
+        else:
+            st.markdown("""
+            <div class="glass-card" style="text-align: center; padding: 50px;">
+                <p style="font-size: 1.2rem; color: #636e72;">
+                    👈 Configure your parameters and click "Generate with Image Pairing" to get started
+                </p>
+                <p style="font-size: 0.9rem; color: #999; margin-top: 20px;">
+                    This feature uses CLIP for semantic image-text similarity and relevance scoring.
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+
 def create_settings_tab():
     """Create the settings and information tab"""
     col1, col2 = st.columns([1, 2])
@@ -1221,6 +1437,7 @@ def create_settings_tab():
         - Embeddings: 🔄 Running
         - RAG Pipeline: ✅ Ready
         - Question Generation: ✅ Ready
+        - Image-Question Pairing: ✅ Ready
 
         **Question Types Available:**
         1. MCQ (Multiple Choice Questions)
@@ -1233,6 +1450,8 @@ def create_settings_tab():
         8. Ordering Questions
         9. Image Labeling
         10. Visual Reasoning
+        11. Image-Essential (NEW)
+        12. Image-Enhanced (NEW)
 
         **Age Group:** 7-9 years
         **Content Source:** Mauritius History & Geography Textbooks
@@ -1335,6 +1554,71 @@ def evaluate_answer(question: str, q_type: str, correct_answer: str, user_answer
         st.session_state.evaluation_result = {"error": f"Failed to evaluate answer: {str(e)}"}
         st.session_state.evaluation_feedback = "Evaluation failed"
         st.error(f"Failed to evaluate answer: {str(e)}")
+
+def generate_image_pairing_questions(topic: str, question_type: str, num_questions: int, search_query: str):
+    """Generate multi-modal questions with image pairing"""
+    try:
+        st.info("Generating multi-modal questions with image pairing... This may take a few moments.")
+        
+        if question_image_pairing is None:
+            st.error("Question-Image Pairing module not initialized")
+            return
+        
+        # Use search query if provided, otherwise use topic
+        query = search_query if search_query else topic
+        
+        # Find relevant images for the topic
+        relevant_images = question_image_pairing.find_similar_images(query, top_k=10)
+        
+        if question_type == "all":
+            # Generate all types of questions
+            questions = question_image_pairing.generate_multi_modal_questions(topic, num_questions)
+        else:
+            # Generate specific type
+            questions = []
+            for _ in range(num_questions):
+                if question_type == 'image_essential':
+                    img_data = relevant_images[0] if relevant_images else None
+                    q = question_image_pairing.generate_image_essential_question(topic, image_data=img_data)
+                elif question_type == 'visual_reasoning':
+                    imgs = relevant_images[:2] if relevant_images else []
+                    q = question_image_pairing.generate_visual_reasoning_topic_question(topic, imgs)
+                elif question_type == 'image_labeling':
+                    img_data = relevant_images[0] if relevant_images else None
+                    labels = question_image_pairing._get_labels_for_topic(topic)
+                    q = question_image_pairing.generate_image_labeling_question(topic, img_data, labels)
+                elif question_type == 'image_enhanced':
+                    q = question_image_pairing.generate_image_enhanced_question(topic, 
+                        {'question': f'Question about {topic}', 'answer': ''}, relevant_images)
+                else:
+                    q = question_image_pairing.generate_image_essential_question(topic, image_data=relevant_images[0] if relevant_images else None)
+                
+                # Add relevance scores if images are available
+                if q.get('images') or q.get('image_data'):
+                    images_to_check = q.get('images', []) + ([q.get('image_data')] if q.get('image_data') else [])
+                    scores = []
+                    for img in images_to_check:
+                        if img:
+                            score = question_image_pairing.compute_relevance_score(q['question'], img)
+                            scores.append(score)
+                    q['relevance_scores'] = scores
+                    q['best_match_score'] = max(scores) if scores else 0.0
+                
+                questions.append(q)
+        
+        st.session_state.pairing_questions = questions
+        st.session_state.pairing_result = {
+            'topic': topic,
+            'question_type': question_type,
+            'num_questions': len(questions),
+            'relevant_images': len(relevant_images)
+        }
+        st.success(f"Generated {len(questions)} multi-modal questions successfully!")
+        
+    except Exception as e:
+        st.session_state.pairing_questions = []
+        st.session_state.pairing_result = {"error": f"Failed to generate questions: {str(e)}"}
+        st.error(f"Failed to generate questions: {str(e)}")
 
 def get_system_status():
     """Get current system status"""

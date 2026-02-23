@@ -1,10 +1,15 @@
 import os
 import json
 import torch
+import logging
 from transformers import GPT2LMHeadModel, GPT2Tokenizer
 from peft import PeftModel
 from typing import List, Dict, Optional
 import re
+
+# Set up logging
+logging.basicConfig(level=logging.WARNING, format='%(levelname)s: %(message)s')
+logger = logging.getLogger(__name__)
 
 class QuestionGenerator:
     def __init__(self, model_dir: str = "models/fine_tuned_llm", rag_pipeline=None):
@@ -84,6 +89,106 @@ class QuestionGenerator:
                     {
                         "question": "Why is sugar cane important to Mauritius?",
                         "answer": "Sugar cane is important because it has been the main crop and export product of Mauritius for centuries."
+                    }
+                ],
+                "fill_blanks": [
+                    {
+                        "question": "The Dutch first arrived in Mauritius in ____.",
+                        "answer": "1598",
+                        "blanks": ["1598"]
+                    },
+                    {
+                        "question": "Mauritius was originally called ____ by the Dutch.",
+                        "answer": "Mauritius",
+                        "blanks": ["Mauritius"]
+                    },
+                    {
+                        "question": "The Dutch left Mauritius because the colony was not ____.",
+                        "answer": "profitable",
+                        "blanks": ["profitable"]
+                    },
+                    {
+                        "question": "The main crop grown by the Dutch in Mauritius was ____.",
+                        "answer": "sugar cane",
+                        "blanks": ["sugar cane"]
+                    },
+                    {
+                        "question": "Mauritius gained independence in the year ____.",
+                        "answer": "1968",
+                        "blanks": ["1968"]
+                    }
+                ],
+                "true_false": [
+                    {
+                        "question": "The Dutch were the first European settlers in Mauritius.",
+                        "answer": "True",
+                        "explanation": "The Dutch arrived in 1598 and were the first European settlers."
+                    },
+                    {
+                        "question": "The French gave Mauritius its name.",
+                        "answer": "False",
+                        "explanation": "The Dutch gave Mauritius its name, calling it after Prince Maurice."
+                    },
+                    {
+                        "question": "Mauritius became independent in 1968.",
+                        "answer": "True",
+                        "explanation": "Mauritius gained independence from Britain on March 12, 1968."
+                    },
+                    {
+                        "question": "The Dutch successfully established a permanent colony in Mauritius.",
+                        "answer": "False",
+                        "explanation": "The Dutch abandoned Mauritius in 1710 due to difficulties."
+                    },
+                    {
+                        "question": "Port Louis was the capital during Dutch rule.",
+                        "answer": "True",
+                        "explanation": "Port Louis has been the capital since the early days of settlement."
+                    }
+                ],
+                "matching": [
+                    {
+                        "question": "Match the European power with their period of rule in Mauritius:",
+                        "pairs": [
+                            {"left": "Dutch", "right": "1598-1710"},
+                            {"left": "French", "right": "1715-1810"},
+                            {"left": "British", "right": "1810-1968"}
+                        ]
+                    },
+                    {
+                        "question": "Match the year with the event:",
+                        "pairs": [
+                            {"left": "1598", "right": "Dutch arrive"},
+                            {"left": "1715", "right": "French colonization begins"},
+                            {"left": "1810", "right": "British take control"},
+                            {"left": "1968", "right": "Independence"}
+                        ]
+                    },
+                    {
+                        "question": "Match the governor with their nationality:",
+                        "pairs": [
+                            {"left": "Mahé de Labourdonnais", "right": "French"},
+                            {"left": "Sir Robert Townsend Farley", "right": "British"},
+                            {"left": "Didier de la Tour", "right": "French"}
+                        ]
+                    }
+                ],
+                "ordering": [
+                    {
+                        "question": "Order the European powers in the sequence they colonized Mauritius:",
+                        "correct_order": ["Dutch", "French", "British"]
+                    },
+                    {
+                        "question": "Arrange these events in chronological order:",
+                        "correct_order": [
+                            "Dutch arrive in Mauritius",
+                            "French colonization begins",
+                            "British take control",
+                            "Mauritius gains independence"
+                        ]
+                    },
+                    {
+                        "question": "Order these years from earliest to latest:",
+                        "correct_order": ["1598", "1715", "1810", "1968"]
                     }
                 ]
             },
@@ -189,6 +294,103 @@ class QuestionGenerator:
                         "image_ext": "jpeg",
                         "label_hint": "This is a famous landmark in Mauritius"
                     }
+                ],
+                "fill_blanks": [
+                    {
+                        "question": "The capital city of Mauritius is ____.",
+                        "answer": "Port Louis",
+                        "blanks": ["Port Louis"]
+                    },
+                    {
+                        "question": "Mauritius is surrounded by the ____ Ocean.",
+                        "answer": "Indian",
+                        "blanks": ["Indian"]
+                    },
+                    {
+                        "question": "The highest mountain in Mauritius is ____.",
+                        "answer": "Piton de la Petite Rivière Noire",
+                        "blanks": ["Piton de la Petite Rivière Noire"]
+                    },
+                    {
+                        "question": "Mauritius is located in the ____ Ocean.",
+                        "answer": "Indian",
+                        "blanks": ["Indian"]
+                    },
+                    {
+                        "question": "The national flower of Mauritius is ____.",
+                        "answer": "Trochetia",
+                        "blanks": ["Trochetia"]
+                    }
+                ],
+                "true_false": [
+                    {
+                        "question": "Port Louis is the capital city of Mauritius.",
+                        "answer": "True",
+                        "explanation": "Port Louis is the capital and largest city of Mauritius."
+                    },
+                    {
+                        "question": "Mauritius is surrounded by the Atlantic Ocean.",
+                        "answer": "False",
+                        "explanation": "Mauritius is surrounded by the Indian Ocean."
+                    },
+                    {
+                        "question": "Mauritius is heart-shaped.",
+                        "answer": "True",
+                        "explanation": "Mauritius is often described as heart-shaped."
+                    },
+                    {
+                        "question": "Le Morne Brabant is the highest mountain in Mauritius.",
+                        "answer": "False",
+                        "explanation": "Piton de la Petite Rivière Noire is the highest mountain."
+                    },
+                    {
+                        "question": "Mauritius has a tropical climate.",
+                        "answer": "True",
+                        "explanation": "Mauritius has a warm tropical climate."
+                    }
+                ],
+                "matching": [
+                    {
+                        "question": "Match the city with its description:",
+                        "pairs": [
+                            {"left": "Port Louis", "right": "Capital city"},
+                            {"left": "Curepipe", "right": "Shopping hub"},
+                            {"left": "Vacoas-Phoenix", "right": "Largest city"},
+                            {"left": "Quatre Bornes", "right": "Market town"}
+                        ]
+                    },
+                    {
+                        "question": "Match the landmark with its location:",
+                        "pairs": [
+                            {"left": "Le Morne Brabant", "right": "Southwest coast"},
+                            {"left": "Piton de la Petite Rivière Noire", "right": "Central plateau"},
+                            {"left": "Trou aux Cerfs", "right": "Curepipe"},
+                            {"left": "Seven Colored Earths", "right": "Chamarel"}
+                        ]
+                    },
+                    {
+                        "question": "Match the ocean with its direction from Mauritius:",
+                        "pairs": [
+                            {"left": "East", "right": "Indian Ocean"},
+                            {"left": "West", "right": "Indian Ocean"},
+                            {"left": "North", "right": "Indian Ocean"},
+                            {"left": "South", "right": "Indian Ocean"}
+                        ]
+                    }
+                ],
+                "ordering": [
+                    {
+                        "question": "Order these districts from north to south:",
+                        "correct_order": ["Rivière du Rempart", "Pamplemousses", "Moka", "Port Louis", "Plaines Wilhems"]
+                    },
+                    {
+                        "question": "Order these cities by population (largest to smallest):",
+                        "correct_order": ["Port Louis", "Curepipe", "Vacoas-Phoenix", "Beau Bassin-Rose Hill", "Quatre Bornes"]
+                    },
+                    {
+                        "question": "Order these beaches from north to east:",
+                        "correct_order": ["Grand Baie", "Belle Mare", "Trou d'Eau Douce", "Le Morne"]
+                    }
                 ]
             },
             "Colonial History": {
@@ -247,6 +449,106 @@ class QuestionGenerator:
                     {
                         "question": "If you visit the Blue Penny Museum, what historical period would you learn about?",
                         "answer": "The colonial period, particularly the British rule and the famous postal stamps."
+                    }
+                ],
+                "fill_blanks": [
+                    {
+                        "question": "The British took control of Mauritius in the year ____.",
+                        "answer": "1810",
+                        "blanks": ["1810"]
+                    },
+                    {
+                        "question": "Mauritius gained independence in the year ____.",
+                        "answer": "1968",
+                        "blanks": ["1968"]
+                    },
+                    {
+                        "question": "The main language during French rule was ____.",
+                        "answer": "French",
+                        "blanks": ["French"]
+                    },
+                    {
+                        "question": "The famous French Governor of Mauritius was ____ de Labourdonnais.",
+                        "answer": "Mahé",
+                        "blanks": ["Mahé"]
+                    },
+                    {
+                        "question": "Port Louis was the ____ during both French and British rule.",
+                        "answer": "capital",
+                        "blanks": ["capital"]
+                    }
+                ],
+                "true_false": [
+                    {
+                        "question": "The British controlled Mauritius for the longest time.",
+                        "answer": "True",
+                        "explanation": "British rule lasted from 1810 to 1968 (158 years), longer than Dutch (112 years), French (95 years), or Portuguese (short period)."
+                    },
+                    {
+                        "question": "Mahé de Labourdonnais was a British Governor.",
+                        "answer": "False",
+                        "explanation": "Mahé de Labourdonnais was a French Governor who served from 1735 to 1746."
+                    },
+                    {
+                        "question": "French was the main language during British rule.",
+                        "answer": "False",
+                        "explanation": "English became the official language during British rule, though French remained widely spoken."
+                    },
+                    {
+                        "question": "Sir Seewoosagur Ramgoolam was the first Prime Minister of Mauritius.",
+                        "answer": "True",
+                        "explanation": "Sir Seewoosagur Ramgoolam became the first Prime Minister after independence in 1968."
+                    },
+                    {
+                        "question": "The Blue Penny Museum displays colonial-era stamps.",
+                        "answer": "True",
+                        "explanation": "The Blue Penny Museum in Port Louis displays the famous Mauritius Penny Red and Two Pence Blue stamps from the colonial era."
+                    }
+                ],
+                "matching": [
+                    {
+                        "question": "Match the colonial period with its years:",
+                        "pairs": [
+                            {"left": "Dutch rule", "right": "1598-1710"},
+                            {"left": "French rule", "right": "1715-1810"},
+                            {"left": "British rule", "right": "1810-1968"}
+                        ]
+                    },
+                    {
+                        "question": "Match the governor with their nationality:",
+                        "pairs": [
+                            {"left": "Mahé de Labourdonnais", "right": "French"},
+                            {"left": "Sir Robert Townsend Farley", "right": "British"},
+                            {"left": "Didier de la Tour", "right": "French"}
+                        ]
+                    },
+                    {
+                        "question": "Match the year with the event:",
+                        "pairs": [
+                            {"left": "1598", "right": "Dutch arrive"},
+                            {"left": "1715", "right": "French colonization begins"},
+                            {"left": "1810", "right": "British take control"},
+                            {"left": "1968", "right": "Independence"}
+                        ]
+                    }
+                ],
+                "ordering": [
+                    {
+                        "question": "Order the European powers in the sequence they colonized Mauritius:",
+                        "correct_order": ["Dutch", "French", "British"]
+                    },
+                    {
+                        "question": "Arrange these events in chronological order:",
+                        "correct_order": [
+                            "Dutch arrive in Mauritius",
+                            "French colonization begins",
+                            "British take control",
+                            "Mauritius gains independence"
+                        ]
+                    },
+                    {
+                        "question": "Order these years from earliest to latest:",
+                        "correct_order": ["1598", "1715", "1810", "1968"]
                     }
                 ]
             },
@@ -417,7 +719,8 @@ class QuestionGenerator:
                 break
         
         if not topic_key:
-            return images_list
+            # Try to find images using topic-based search in images_metadata.json
+            return self._search_images_by_topic(topic)
         
         # For image_labeling questions, try to get images from the fallback database
         if question_type == "image_labeling":
@@ -455,7 +758,104 @@ class QuestionGenerator:
                         'similarity_score': 0.8
                     })
         
+        # If still no images found, search in images_metadata.json
+        if not images_list:
+            images_list = self._search_images_by_topic(topic)
+        
         return images_list
+    
+    def _search_images_by_topic(self, topic: str) -> List[Dict]:
+        """
+        Search for images related to a topic using the images_metadata.json file.
+        
+        Args:
+            topic: The topic to search images for
+            
+        Returns:
+            List of image dictionaries with path, image_id, context, etc.
+        """
+        import json
+        images_list = []
+        
+        # Define topic keywords for matching
+        topic_keywords = self._get_topic_keywords(topic)
+        
+        # Load images metadata
+        metadata_path = os.path.join('data', 'images_metadata.json')
+        if not os.path.exists(metadata_path):
+            return images_list
+        
+        try:
+            with open(metadata_path, 'r', encoding='utf-8') as f:
+                images_metadata = json.load(f)
+        except Exception as e:
+            print(f"Error loading images metadata: {e}")
+            return images_list
+        
+        # Search for matching images
+        for img_data in images_metadata:
+            context_text = img_data.get('metadata', {}).get('context_text', '').lower()
+            source = img_data.get('source', '').lower()
+            
+            # Check if any keyword matches
+            matched = False
+            for keyword in topic_keywords:
+                if keyword.lower() in context_text or keyword.lower() in source:
+                    matched = True
+                    break
+            
+            if matched:
+                image_id = img_data.get('image_id', '')
+                image_ext = img_data.get('image_ext', 'jpeg')
+                img_path = os.path.join('data', 'extracted_images', 
+                                       f"{image_id}.{image_ext}")
+                
+                # Only add if image file exists
+                if os.path.exists(img_path):
+                    images_list.append({
+                        'path': img_path,
+                        'image_id': image_id,
+                        'context_text': img_data.get('metadata', {}).get('context_text', ''),
+                        'page': img_data.get('page', 0),
+                        'source': img_data.get('source', ''),
+                        'similarity_score': 0.7,
+                        'topic_matched': True
+                    })
+        
+        # Return up to 3 most relevant images
+        return images_list[:3]
+    
+    def _get_topic_keywords(self, topic: str) -> List[str]:
+        """
+        Get keywords for topic-based image search.
+        
+        Args:
+            topic: The topic to get keywords for
+            
+        Returns:
+            List of keywords for matching
+        """
+        # Topic to keywords mapping
+        topic_keywords = {
+            "history of mauritius": ["mauritius", "dutch", "french", "british", "colonial", "history", "port louis"],
+            "geography of mauritius": ["mauritius", "map", "geography", "district", "port louis", "mountain", "river", "coast"],
+            "colonial history": ["colonial", "dutch", "french", "british", "history", "colonial", "plantation"],
+            "independence movement": ["independence", "1968", "ramgoolam", "flag", "nation"],
+            "natural resources": ["sugar", "cane", "agriculture", "fishing", "ocean", "sea"],
+            "climate and weather": ["weather", "rain", "sun", "cyclone", "climate", "temperature"],
+            "population and culture": ["people", "population", "culture", "language", "religion"],
+            "economy and trade": ["economy", "trade", "sugar", "export", "tourism", "business"],
+            "tourism in mauritius": ["tourism", "beach", "hotel", "resort", "tourist"],
+            "environmental conservation": ["environment", "conservation", "nature", "park", "protected", "dodo"]
+        }
+        
+        topic_lower = topic.lower()
+        for key, keywords in topic_keywords.items():
+            if key in topic_lower or topic_lower in key:
+                return keywords
+        
+        # Default: return the topic itself as keyword
+        return [topic]
 
     def load_model(self):
         """Load the fine-tuned model"""
@@ -813,27 +1213,63 @@ Answer: [Write the answer here]"""
         """
         Evaluate a user's answer and provide feedback
         """
-        correct_answer = question_data.get('answer', '').lower().strip()
-        user_answer_clean = user_answer.lower().strip()
-
-        # Simple string matching for now (can be enhanced with NLP)
-        is_correct = correct_answer in user_answer_clean or user_answer_clean in correct_answer
-
-        # Special handling for MCQ
-        if question_data.get('type') == 'mcq' and question_data.get('options'):
-            # Check if user selected the correct option
-            try:
-                user_option = int(user_answer) - 1  # Assuming 1-based indexing
-                correct_option_text = question_data['options'][ord(correct_answer.upper()) - ord('A')]
-                is_correct = question_data['options'][user_option] == correct_option_text
-            except (ValueError, IndexError):
-                pass
-
+        correct_answer = question_data.get('answer', '').strip()
+        user_answer_clean = user_answer.strip()
+        
+        # Determine the question type
+        question_type = question_data.get('type', '')
+        options = question_data.get('options', [])
+        
+        # Handle MCQ questions - get the correct answer text from options
+        correct_answer_text = correct_answer
+        if question_type == 'mcq' and options:
+            # Check if correct_answer is an option index (A, B, C, D) or the actual text
+            if correct_answer and correct_answer.upper() in ['A', 'B', 'C', 'D']:
+                # It's an option letter - get the actual text
+                try:
+                    option_index = ord(correct_answer.upper()) - ord('A')
+                    if 0 <= option_index < len(options):
+                        correct_answer_text = options[option_index]
+                except (ValueError, IndexError):
+                    pass
+            elif not correct_answer and options:
+                # No answer specified in question_data - try to find answer in options
+                # Check if there's an 'answer' field that might contain the correct option text
+                for opt in options:
+                    if opt.lower() == question_data.get('answer', '').lower():
+                        correct_answer_text = opt
+                        break
+        
+        # Convert for comparison
+        correct_answer_lower = correct_answer_text.lower()
+        user_answer_lower = user_answer_clean.lower()
+        
+        # Check for empty answers - this should be marked as incorrect
+        is_correct = False
+        
+        if user_answer_clean and correct_answer_text:
+            # Both answers have content - compare them
+            # Simple string matching for now (can be enhanced with NLP)
+            is_correct = correct_answer_lower in user_answer_lower or user_answer_lower in correct_answer_lower
+            
+            # Special handling for MCQ - also check if user selected the correct option
+            if question_type == 'mcq' and options:
+                try:
+                    user_option = int(user_answer) - 1  # Assuming 1-based indexing (1, 2, 3, 4)
+                    if 0 <= user_option < len(options):
+                        # User entered a number - check if it matches
+                        is_correct = options[user_option].lower() == correct_answer_text.lower()
+                except (ValueError, IndexError):
+                    # User didn't enter a number - fall back to text matching
+                    pass
+        # If either answer is empty, is_correct remains False
+        
+        # Prepare the feedback
         feedback = {
             'is_correct': is_correct,
-            'correct_answer': correct_answer,
-            'user_answer': user_answer,
-            'feedback_message': "Correct! Well done!" if is_correct else f"Not quite right. The correct answer is: {correct_answer}",
+            'correct_answer': correct_answer_text,
+            'user_answer': user_answer_clean,
+            'feedback_message': "Correct! Well done!" if is_correct else f"Not quite right. The correct answer is: {correct_answer_text}",
             'score': 1 if is_correct else 0
         }
 
