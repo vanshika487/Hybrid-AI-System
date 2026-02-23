@@ -23,8 +23,13 @@ Thumbs.db
 # Large generated data
 data/extracted_images/
 generated_questions_*.json
+multi_modal_questions_*.json
 models/
 reports/
 *.npy
 *.faiss
 *.pkl
+
+# Generated data files
+data/text_chunks.json
+data/images_metadata.json
